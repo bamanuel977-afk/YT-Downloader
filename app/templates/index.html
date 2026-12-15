@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090d0b" />
+    <title>YT Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        >▶ <span>yt<strong>downloader</strong></span></a
+      ><span class="top-note">●see</span>
+    </header>
+    <main>
+      <section class="hero">
+        <small> SIMPLE. CLEAR. IN YOUR CONTROL.</small>
+        <h1>Save the video.<br /><em>Keep the details.</em></h1>
+        <p>
+          Inspect video details, compare available quality options, and track
+          your download from start to finish.
+        </p>
+      </section>
+      <section class="workspace">
+        <form id="lookup-form">
+          <label for="video-url">VIDEO LINK</label>
+          <div class="url-row">
+            <input
+              id="video-url"
+              type="url"
+              placeholder="Paste a YouTube video URL here…"
+              required
+            /><button id="inspect-btn">Inspect video →</button>
+          </div>
+          <div class="foot">
+            <span>Direct YouTube video links</span
+            ><span>● Processed on your local server</span>
+          </div>
+        </form>
+        <div id="alert" class="alert hidden"></div>
+        <section id="video-panel" class="hidden">
+          <div class="heading">
+            <div>
+              <small>VIDEO FOUND</small>
+              <h2>Video overview</h2>
+            </div>
+            <span class="pill">● Details loaded</span>
+          </div>
+          <div class="overview">
+            <div class="thumb">
+              <img id="thumbnail" alt="Video thumbnail" /><span
+                id="duration-badge"
+              ></span>
+            </div>
+            <div>
+              <h3 id="video-title"></h3>
+              <p id="video-channel" class="channel"></p>
+              <div class="chips">
+                <span id="video-duration"></span><span id="video-views"></span>
+              </div>
+              <p class="muted">
+                Choose from the resolutions available for this video. File size
+                is an estimate when reported by the source.
+              </p>
+            </div>
+          </div>
+          <div class="heading quality-heading">
+            <div>
+              <small>DOWNLOAD SETTINGS</small>
+              <h2>Choose your quality</h2>
+            </div>
+            <span class="muted"
+              >Higher quality usually means a larger file</span
+            >
+          </div>
+          <div id="quality-grid" class="quality-grid"></div>
+          <div class="download-row">
+            <div>
+              <small>YOUR SELECTION</small
+              ><b id="selected-summary">Choose a quality</b
+              ><span id="selected-size">Estimated size unavailable</span>
+            </div>
+            <button id="download-btn" disabled>↓ Start download</button>
+          </div>
+        </section>
+        <section id="progress-panel" class="hidden progress">
+          <div class="heading">
+            <div>
+              <small>DOWNLOAD ACTIVITY</small>
+              <h2 id="progress-title">Your download</h2>
+            </div>
+            <span id="status-pill" class="pill">Queued</span>
+          </div>
+          <div class="progress-card">
+            <div class="progress-top">
+              <span id="progress-label">Preparing download</span
+              ><b id="progress-percent">0%</b>
+            </div>
+            <div class="track"><div id="progress-fill"></div></div>
+            <div class="stats">
+              <div>
+                <small>DOWNLOADED</small><b id="downloaded-value">0 B</b>
+              </div>
+              <div><small>FILE SIZE</small><b id="total-value">Unknown</b></div>
+              <div><small>SPEED</small><b id="speed-value">—</b></div>
+              <div><small>TIME LEFT</small><b id="eta-value">—</b></div>
+            </div>
+          </div>
+          <p id="job-message" class="muted"></p>
+          <a id="save-file" class="save hidden" href="#"
+            >↓ Save downloaded video</a
+          >
+        </section>
+      </section>
+      <section class="features">
+        <div>
+          ◈ <b>Clear information</b><small>Know what you're selecting</small>
+        </div>
+        <div>
+          ⌁ <b>Live tracking</b><small>See real download activity</small>
+        </div>
+        <div>
+          ◷ <b>Quality choices</b><small>Available resolutions only</small>
+        </div>
+      </section>
+      <p class="legal">
+        Use only for content you own, have permission to download, or are
+        otherwise legally allowed to save. Respect copyright and platform terms.
+        This tool does not bypass DRM or access restrictions.
+      </p>
+    </main>
+    <footer><span>YT DOWNLOADER</span><span>.dev-AmanB</span></footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
